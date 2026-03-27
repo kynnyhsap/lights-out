@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lights Out</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section id="home-screen" class="screen active" aria-label="Home">
+        <h1 class="title">Lights Out</h1>
+        <button id="start-button" class="start-button" type="button">Start</button>
+      </section>
+
+      <section id="game-screen" class="screen" aria-label="Game">
+        <header class="top-bar">
+          <button id="pause-button" class="icon-button" type="button" aria-label="Pause game">
+            <span class="pause-icon" aria-hidden="true"></span>
+          </button>
+          <div id="round-indicator" class="round-indicator">1/5</div>
+        </header>
+
+        <div id="hold-area" class="hold-area" tabindex="0" aria-label="Hold area">
+          <p id="status-text" class="status-text">Press and hold to start</p>
+          <div id="lights" class="lights" role="img" aria-label="Start lights">
+            <div class="light"></div>
+            <div class="light"></div>
+            <div class="light"></div>
+            <div class="light"></div>
+            <div class="light"></div>
+          </div>
+          <p id="round-result" class="round-result" aria-live="polite"></p>
+        </div>
+      </section>
+
+      <section id="summary-screen" class="screen" aria-label="Summary">
+        <div class="summary-card">
+          <h2 id="summary-title">Session complete</h2>
+          <p id="summary-main" class="summary-main"></p>
+
+          <div class="summary-grid">
+            <div class="stat-box">
+              <span class="stat-label">Best</span>
+              <span id="best-value" class="stat-value">-</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-label">Average</span>
+              <span id="avg-value" class="stat-value">-</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-label">Failed rounds</span>
+              <span id="failed-value" class="stat-value">-</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-label">Lifetime best</span>
+              <span id="lifetime-best-value" class="stat-value">-</span>
+            </div>
+          </div>
+
+          <h3 class="attempts-title">Attempts</h3>
+          <ol id="attempts-list" class="attempts-list"></ol>
+
+          <div class="summary-actions">
+            <button id="play-again-button" class="secondary-button" type="button">Play again</button>
+            <button id="back-home-button" class="ghost-button" type="button">Home</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div id="pause-modal" class="modal hidden" role="dialog" aria-modal="true" aria-label="Pause menu">
+      <div class="modal-card">
+        <h2>Paused</h2>
+        <div class="modal-actions">
+          <button id="resume-button" class="secondary-button" type="button">Resume</button>
+          <button id="restart-button" class="secondary-button" type="button">Restart</button>
+          <button id="leave-button" class="ghost-button" type="button">Leave game</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
